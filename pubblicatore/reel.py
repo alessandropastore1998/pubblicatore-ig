@@ -352,7 +352,8 @@ def valida_reel_json(personalizzato):
     """Motivi per cui reel.json non si usa (si passa al Reel automatico): scene, gancio fuori posto, testo rovinato."""
     scene = personalizzato.get("scene") or []
     motivi = []
-    if not 6 <= len(scene) <= 13:
+    # 5 scene = 4 foto diverse + il loop (ricetta R5 da 10 s), in linea con SCENE_MINIME_DOPO_CONTROLLO
+    if not 5 <= len(scene) <= 13:
         motivi.append(f"{len(scene)} scene")
     if any(s.get("gancio") for s in scene[1:]):
         motivi.append("gancio fuori dalla scena 1")
